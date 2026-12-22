@@ -1,5 +1,5 @@
 'use strict';
-const version='ca0b2492147d';
+const version='13aacbd8a6aa';
 const root=self.registration.scope;
 const name='pocket-shell:'+root+':'+version;
 const icons=['i180.png','i192.png','i512.png'].map(x=>root+x);
