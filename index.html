@@ -1,1 +1,289 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>连接测试</title><style>body{background:#f9f6f0;text-align:center;color:#262017;font:17px system-ui,sans-serif;margin:24vh 16px}h1{color:#123ee0;font-size:26px}</style><h1>连接成功</h1><p>此页面仅用于检查网络。</p><small>OK · 7B31</small></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- guide-v2-5D47 -->
+<meta name="guide-release" content="ca0b2492147d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7e9">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="随行手册">
+<title>随行手册</title>
+<link rel="icon" href="i192.png">
+<link rel="apple-touch-icon" href="i180.png">
+<style id="boot-css">
+*{box-sizing:border-box}
+body{margin:0;background:#fff7e9;color:#213955;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
+#entry{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:28px}
+#entry section{width:min(360px,100%);min-width:0}
+#entry img{width:66px;margin-left:-8px}
+#entry h1{margin:13px 0 12px;font-size:28px;letter-spacing:1px}
+#entry p{line-height:1.8;font-size:16px;color:#4c5e6e}
+#entry input,#entry button{border:1px solid #c1bdaf;background:#fffdf8;border-radius:13px;font:inherit;display:block;margin:16px 0;width:100%;padding:15px}
+#entry button{background:#1a3757;color:white;border-color:transparent;font-weight:600;cursor:pointer}
+#entry [hidden]{display:none}
+#entry progress{accent-color:#c43121;width:100%;height:6px}
+</style>
+</head>
+<body>
+<main id="entry">
+<section>
+<img src="i180.png" alt="">
+<h1>正在打开随行手册</h1>
+<p id="hint" role="status">首次打开请保持联网。行程会先显示，离线地图随后保存。</p>
+<progress aria-label="打开手册"></progress>
+<div id="paste" hidden>
+<input type="url" aria-label="完整链接" placeholder="在此粘贴完整链接" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button id="confirm" type="button">打开手册</button>
+</div>
+<button id="retry" type="button" hidden>重新打开</button>
+<noscript>请使用开启了 JavaScript 的 Safari 打开链接。</noscript>
+</section>
+</main>
+<script>
+(()=>{
+  'use strict';
+  const release='ca0b2492147d',files=[["data/651d452f1c231495bae9571e0f9401e3.bin",738625],["data/5588d1de75861188e753701e3a4b7308.bin",1396743],["data/06a14f9e860d1b7e73d59b19e69fc52e.bin",1336700],["data/c3332599f4a900c9da43499bc5dbafc1.bin",867959],["data/7bdedecffaf166727995ab5ab6d40232.bin",1265312],["data/0cb6ffe8de7ee7dc20341cc749663597.bin",927978],["data/52c4db690beaef65a2d3235c1479e5f9.bin",1429436],["data/20074dc209a1c525c2849d41f6679eb8.bin",767339],["data/02e81a14834de1646f57ebe4564ca42c.bin",2025977],["data/5c56e701b8e45968c5fd777116557060.bin",384824],["data/8a82e339901c36c299b73beb954a3f9f.bin",1985143],["data/f9ff508c6f8781c414865fa2757a05a6.bin",724642],["data/db7e65764797d607564f8d26edadc444.bin",1398207],["data/1a84ee6aadb6f22ded89d8c0fd53aaca.bin",1453145],["data/676ef8755658fe8c59e1e0bfa4310a7c.bin",1445281],["data/317607a682a602486e264d257f3fbe5e.bin",1458330],["data/8494ccf25f3c37d2b12c5c0e70910de2.bin",1447588],["data/b0c1601abf7ab237605ce798929a461d.bin",1431738],["data/13b7f70d03668a014e6edd040c24b00d.bin",1438286],["data/a5fbef6492d0b09d04762576efd26b0c.bin",1393823],["data/216b89aa0fe2fe2e57c3bb3f00ebfeae.bin",1428479],["data/440fa7401d2e7adda078312a67b9f63c.bin",1455175],["data/1aa7bb7c82bb2712d4c623ae4b69b3fc.bin",1444837],["data/a2cc71adfd650330274aecf01e469ca5.bin",1439185],["data/23edd5dfa940356be90d003a3cf2e112.bin",1458186],["data/71c55a2f3f94950e2e50809874d2fa81.bin",1427030],["data/67bb1b32c3c6ed7c591e71eacbc5427a.bin",1447935],["data/8cbaea9b1b619cc25d9495e132a5d4c9.bin",1443370],["data/1921fa49e14e989173493fd3f68bca14.bin",1439914],["data/327118e7d8298fb1a07dbf7915c4647d.bin",1369673],["data/3ffc8d2959c8d45d9ba9f9fd13036f95.bin",330326]];
+  const root=new URL('./',location.href).href;
+  const shell='pocket-shell:'+root+':'+release,parts='pocket-data:'+root;
+  const tag='#v1-',keyRx=/^#v1-([a-zA-Z0-9_-]{43})(?:\/|$)/;
+  const link=location.hash.match(keyRx);
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  const secretKey='pocket-entry:'+root;
+  function remembered(){try{return localStorage.getItem(secretKey)}catch{return null}}
+  const value=link?.[1]||(!location.hash&&standalone&&remembered());
+  const text=(sel,t)=>{const e=document.querySelector(sel);if(e)e.textContent=t};
+  const show=(sel,visible=true)=>{const e=document.querySelector(sel);if(e)e.hidden=!visible};
+  function ask(broken){
+    show('#entry progress',false);
+    text('#entry h1',broken?'链接无法打开':'请打开完整链接');
+    text('#hint','请从你收到的消息中复制完整网址，包含 # 和后面的部分。也可直接在 Safari 打开原链接。');
+    show('#paste');
+    const input=document.querySelector('#paste input');
+    document.querySelector('#confirm').onclick=()=>{
+      try{
+        const u=new URL(input.value.trim());
+        if(u.origin+u.pathname===root&&keyRx.test(u.hash)){
+          history.replaceState(null,'',location.pathname+location.search+u.hash);
+          location.reload();return;
+        }
+      }catch{}
+      text('#hint','没有识别到完整链接，请重新复制。');
+    };
+    window.addEventListener('hashchange',()=>{if(keyRx.test(location.hash))location.reload()});
+  }
+  if(!value||!/^[a-zA-Z0-9_-]{43}$/.test(value)){ask(false);return}
+  const prefix=tag+value;
+  if(!link)history.replaceState(null,'',location.pathname+location.search+prefix);
+  const entry=root+'?v='+release+prefix;
+  // Keep the fragment in the on-device launch URL, never in a network request.
+  const manifest=document.createElement('link');
+  manifest.rel='manifest';
+  manifest.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify({
+    id:root,start_url:entry,scope:root,display:'standalone',lang:'zh-CN',
+    name:'随行手册',short_name:'随行手册',background_color:'#fff7e9',theme_color:'#fff7e9',
+    icons:[192,512].map(n=>({src:root+'i'+n+'.png',type:'image/png',sizes:n+'x'+n}))
+  }));
+  document.head.append(manifest);
+  window.guideRoute={
+    get hash(){return location.hash.startsWith(prefix+'/')?'#'+location.hash.slice(prefix.length+1):''},
+    set hash(path){location.hash=prefix+'/'+path.slice(1)},
+    replace(path){history.replaceState(null,'',prefix+'/'+path.slice(1))}
+  };
+  window.addEventListener('hashchange',()=>{if(!location.hash.startsWith(prefix))location.reload()});
+  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const addr=i=>root+files[i][0],sum=files.reduce((v,f)=>v+f[1],0);
+  const images=Object.create(null),done=new Set();
+  let db,key,ui,notify,registration,last,progress=0,unavailable=false,busy=false,installed=false;
+  window.TokyoTiles=Object.create(null);
+  function announce(state,extra={}){
+    last={state,percent:Math.min(99,Math.floor(100*progress/sum)),version:release.slice(0,6),online:navigator.onLine,...extra};
+    notify?.(last);
+    const wait=document.querySelector('.wait-map h2');
+    if(wait)wait.textContent=state==='error'?'地图保存中断，点下方继续':'正在准备离线地图 · '+last.percent+'%';
+    return last;
+  }
+  window.TripOffline={
+    start(fn){notify=fn;announce('saving')},
+    async refresh(){
+      if(last?.state==='error')return resume();
+      try{
+        if(!await check())return announce('error');
+        if(navigator.onLine&&registration){
+          await registration.update();
+          const next=registration.installing||registration.waiting;
+          if(next)await Promise.race([new Promise(r=>next.addEventListener('statechange',()=>{if(['activated','redundant'].includes(next.state))r()})),sleep(12000)]);
+          const v=await workerVersion();
+          if(v&&v!==release)return announce('ready',{updated:true});
+        }
+        return announce('ready');
+      }catch{return announce('ready',{updateFailed:true})}
+    }
+  };
+  function workerVersion(){
+    const controller=navigator.serviceWorker?.controller;
+    if(!controller)return null;
+    return new Promise(resolve=>{
+      const port=new MessageChannel();
+      const timer=setTimeout(()=>{port.port1.close();resolve(null)},2500);
+      port.port1.onmessage=e=>{clearTimeout(timer);port.port1.close();resolve(e.data)};
+      controller.postMessage('version',[port.port2]);
+    });
+  }
+  async function prepare(){
+    if(!('serviceWorker' in navigator))return false;
+    try{
+      registration=await navigator.serviceWorker.getRegistration(root);
+      if(!registration||registration.scope!==root||!registration.active){
+        registration=await navigator.serviceWorker.register(root+'sw.js',{scope:root,updateViaCache:'none'});
+      }
+      await navigator.serviceWorker.ready;
+      if(!navigator.serviceWorker.controller)
+        await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),sleep(3000)]);
+      return true;
+    }catch{return false}
+  }
+  async function check(){
+    if(!db||!registration||!registration.active||!navigator.serviceWorker.controller)return false;
+    const v=await workerVersion();
+    if(v!==release)return false;
+    const store=await caches.open(shell);
+    const html=await store.match(root);
+    if(!html||!(await html.text()).includes('name="guide-release" content="'+release+'"'))return false;
+    const present=new Set((await db.keys()).map(x=>x.url));
+    return files.every((_,i)=>present.has(addr(i)));
+  }
+  async function download(i){
+    const ac=new AbortController();
+    const timeout=setTimeout(()=>ac.abort(),65000);
+    try{
+      const r=await fetch(addr(i),{cache:'no-store',credentials:'omit',signal:ac.signal,referrerPolicy:'no-referrer'});
+      if(!r.ok)throw Error('download');
+      const bin=await r.arrayBuffer();
+      if(bin.byteLength!==files[i][1])throw Error('incomplete');
+      return bin;
+    }finally{clearTimeout(timeout)}
+  }
+  async function unpack(i){
+    if(done.has(i))return;
+    let bin;
+    try{bin=await (await db?.match(addr(i)))?.arrayBuffer()}catch{}
+    let plain,downloaded=false;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        if(!bin||bin.byteLength!==files[i][1]){
+          bin=await download(i);downloaded=true;
+        }
+        plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(bin,0,12)},key,new Uint8Array(bin,12));
+        break;
+      }catch(err){
+        if(err.name==='OperationError'&&i===0)throw err;
+        bin=null;
+        if(attempt===2||!navigator.onLine)throw err;
+        await sleep((attempt+1)*900);
+      }
+    }
+    if(db&&downloaded){
+      try{await db.put(addr(i),new Response(bin,{headers:{'Content-Type':'application/octet-stream'}}))}
+      catch{unavailable=true}
+    }
+    const n=new DataView(plain).getUint32(0);
+    const decode=b=>new TextDecoder().decode(b);
+    const index=JSON.parse(decode(new Uint8Array(plain,4,n)));
+    let p=4+n;
+    for(const [name,mime,length] of index){
+      const data=new Uint8Array(plain,p,length);p+=length;
+      if(name==='ui')ui=JSON.parse(decode(data));
+      else{
+        const objectUrl=URL.createObjectURL(new Blob([data],{type:mime}));
+        if(name.startsWith('assets/'))images[name]=objectUrl;
+        else window.TokyoTiles[name]=objectUrl;
+      }
+    }
+    done.add(i);progress+=files[i][1];
+    if(i===1)applyPaper();
+    announce('saving');
+  }
+  function applyPaper(){
+    const s=document.createElement('style');
+    s.textContent=ui.css.replaceAll('assets/home.jpg',images['assets/home.jpg']).replaceAll('assets/day.jpg',images['assets/day.jpg']);
+    document.querySelector('#paper')?.remove();
+    s.id='paper';document.head.append(s);
+  }
+  function mount(){
+    document.querySelector('#boot-css').remove();
+    const s=document.createElement('style');s.id='paper';
+    s.textContent=ui.css.replaceAll('url("assets/home.jpg")','none').replaceAll('url("assets/day.jpg")','none');
+    document.head.append(s);
+    document.body.innerHTML=ui.markup;
+    for(const js of ui.scripts){
+      const script=document.createElement('script');
+      script.textContent=js;
+      document.body.append(script);script.remove();
+    }
+    ui.scripts=[];ui.markup='';
+    installed=true;
+    if(standalone)try{localStorage.setItem(secretKey,value)}catch{}
+  }
+  async function resume(){
+    if(busy)return last;
+    busy=true;
+    try{
+      if(last?.state==="error"&&(!db||unavailable||installed&&done.size===files.length)){location.reload();return announce('saving')}
+      announce('saving');
+      let index=1,failed=false;
+      const jobs=Array.from({length:4},async()=>{
+        while(index<files.length&&!failed){
+          const i=index++;
+          try{await unpack(i)}catch{failed=true}
+        }
+      });
+      await Promise.all(jobs);
+      if(failed||done.size!==files.length)return announce('error');
+      for(const t of document.querySelectorAll('template')){
+        for(const img of t.content.querySelectorAll('[data-guide-src]')){
+          const url=images[img.dataset.guideSrc];if(!url)throw Error('image');
+          img.setAttribute('src',url);
+        }
+      }
+      window.guideReady=true;
+      window.dispatchEvent(new Event('guide-ready'));
+      const active=await ready;
+      if(active&&await check()){
+        navigator.storage?.persist?.().catch(()=>{});
+        return announce('ready');
+      }
+      if(active&&await workerVersion()&&await workerVersion()!==release)return announce('error',{updated:true});
+      return announce('error');
+    }catch{return announce('error')}finally{busy=false}
+  }
+  let ready;
+  async function boot(){
+    try{
+      const raw=Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0));
+      key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      try{db=await caches.open(parts)}catch{db=null}
+      ready=Promise.race([prepare(),sleep(60000).then(()=>false)]);
+      await unpack(0);
+      mount();
+      window.addEventListener('online',()=>{if(last.state==='error'&&!busy)resume();else announce(last.state)});
+      window.addEventListener('offline',()=>announce(last.state));
+      await resume();
+    }catch(e){
+      if(e.name==='OperationError'){ask(true);return}
+      text('#entry h1','暂时无法打开手册');
+      text('#hint','请切换网络，然后重新尝试。首次使用时请在 Safari 打开完整链接并保存离线文件。');
+      show('#entry progress',false);show('#retry');
+      const retry=document.querySelector('#retry');
+      if(retry)retry.onclick=()=>location.reload();
+    }
+  }
+  boot();
+})();
+
+</script>
+</body></html>
